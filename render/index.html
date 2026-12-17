@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Profile images</title>
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "Instrument Serif";
+        font-style: italic;
+        src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2")
+          format("woff2");
+      }
+
+      /* The portfolio's design tokens (abdullahrather.com) */
+      :root {
+        --bg: oklch(0.985 0.002 286);
+        --fg: oklch(0.21 0.006 286);
+        --muted: oklch(0.47 0.012 286);
+        --subtle: oklch(0.52 0.012 286);
+        --line: oklch(0.21 0.006 286 / 0.09);
+        --line-strong: oklch(0.21 0.006 286 / 0.16);
+        --card: oklch(1 0 0);
+        --chip: oklch(0.21 0.006 286 / 0.03);
+        --accent: oklch(0.55 0.22 277);
+        --accent-2: oklch(0.62 0.2 320);
+        --glow: oklch(0.6 0.22 277 / 0.16);
+        --ok: oklch(0.62 0.17 155);
+        --shadow: 0 1px 2px oklch(0.21 0.006 286 / 0.06), 0 12px 32px -12px oklch(0.21 0.006 286 / 0.14);
+      }
+      .dark {
+        --bg: oklch(0.141 0.004 286);
+        --fg: oklch(0.97 0.002 286);
+        --muted: oklch(0.71 0.012 286);
+        --subtle: oklch(0.63 0.012 286);
+        --line: oklch(1 0 0 / 0.08);
+        --line-strong: oklch(1 0 0 / 0.14);
+        --card: oklch(0.18 0.005 286);
+        --chip: oklch(1 0 0 / 0.04);
+        --accent: oklch(0.7 0.18 277);
+        --accent-2: oklch(0.74 0.16 320);
+        --glow: oklch(0.6 0.22 277 / 0.24);
+        --ok: oklch(0.78 0.17 155);
+        --shadow: 0 1px 2px oklch(0 0 0 / 0.4), 0 16px 40px -16px oklch(0 0 0 / 0.6);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        background: transparent;
+        color: var(--fg);
+        font-family: "Geist", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        padding: 24px;
+        display: grid;
+        gap: 24px;
+        justify-items: start;
+      }
+      /* Every shot leaves room for its shadow */
+      [data-shot] {
+        position: relative;
+      }
+      .frame {
+        padding: 10px;
+      }
+      svg {
+        display: block;
+      }
+      em {
+        font-family: "Instrument Serif", serif;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        background: linear-gradient(100deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        padding-right: 0.06em;
+      }
+      .card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Geist Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--accent);
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--line);
+        background: var(--chip);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-family: "Geist Mono", monospace;
+        font-size: 11.5px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--ok);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ok) 22%, transparent);
+      }
+
+      /* ── Banner ── */
+      .banner {
+        width: 830px;
+        padding: 40px 44px 40px;
+      }
+      .banner .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(ellipse 70% 90% at 85% 0%, black, transparent 70%);
+      }
+      .banner .glow {
+        position: absolute;
+        width: 520px;
+        height: 420px;
+        right: -140px;
+        top: -220px;
+        background: radial-gradient(closest-side, var(--glow), transparent);
+      }
+      .banner .glow.two {
+        right: auto;
+        left: -200px;
+        top: auto;
+        bottom: -300px;
+        background: radial-gradient(closest-side, color-mix(in oklab, var(--accent-2) 16%, transparent), transparent);
+      }
+      .banner .top {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .who img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        box-shadow: 0 6px 20px -6px var(--glow);
+      }
+      .who .name {
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .who .handle {
+        font-family: "Geist Mono", monospace;
+        font-size: 12px;
+        color: var(--subtle);
+        margin-top: 2px;
+      }
+      .banner .chips {
+        display: flex;
+        gap: 8px;
+      }
+      .banner h1 {
+        position: relative;
+        margin-top: 34px;
+        font-size: 50px;
+        line-height: 1.04;
+        font-weight: 600;
+        letter-spacing: -0.04em;
+        max-width: 640px;
+      }
+      .banner h1 em {
+        font-size: 1.12em;
+        letter-spacing: -0.02em;
+      }
+      .banner .lead {
+        position: relative;
+        margin-top: 18px;
+        max-width: 600px;
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .banner .eyebrow {
+        position: relative;
+        margin-top: 30px;
+      }
+
+      /* ── Link pills ── */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        height: 42px;
+        padding: 0 18px 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line-strong);
+        background: var(--card);
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: var(--shadow);
+      }
+      .pill svg {
+        width: 16px;
+        height: 16px;
+      }
+      .pill.primary {
+        background: var(--fg);
+        color: var(--bg);
+        border-color: transparent;
+      }
+      .pill.sponsor svg {
+        color: var(--accent-2);
+      }
+
+      /* ── Section headings ── */
+      .heading {
+        width: 830px;
+        padding: 6px 2px 4px;
+      }
+      .heading h2 {
+        margin-top: 12px;
+        font-size: 34px;
+        line-height: 1.1;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+      }
+      .heading h2 em {
+        font-size: 1.12em;
+      }
+
+      /* ── What I do ── */
+      .focus {
+        width: 830px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .tile {
+        padding: 22px 24px 24px;
+        border-radius: 20px;
+      }
+      .tile .icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        background: color-mix(in oklab, var(--accent) 12%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 24%, transparent);
+      }
+      .tile .icon svg {
+        width: 19px;
+        height: 19px;
+      }
+      .tile h3 {
+        margin-top: 16px;
+        font-size: 16.5px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .tile p {
+        margin-top: 6px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      /* ── Project cards ── */
+      .project {
+        width: 405px;
+        border-radius: 22px;
+      }
+      .project .shot {
+        margin: 10px 10px 0;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        aspect-ratio: 16 / 10;
+      }
+      .project .shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .project .body {
+        padding: 18px 22px 22px;
+      }
+      .project .title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .project h3 {
+        white-space: nowrap;
+        font-size: 19px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+      .project .kind {
+        font-family: "Geist Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--subtle);
+        white-space: nowrap;
+      }
+      .project p {
+        margin-top: 8px;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--muted);
+        height: 63px;
+      }
+      .project .chips {
+        flex-wrap: nowrap !important;
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .project .more {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .project .more svg {
+        width: 14px;
+        height: 14px;
+        color: var(--accent);
+      }
+
+      /* ── Stack ── */
+      .stack {
+        width: 830px;
+        padding: 24px 26px 26px;
+      }
+      .stack .group + .group {
+        margin-top: 18px;
+      }
+      .stack .label {
+        font-family: "Geist Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--subtle);
+      }
+      .stack .chips {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .stack .chip {
+        font-size: 12.5px;
+        padding: 6px 12px;
+        color: var(--fg);
+      }
+
+      /* ── Sponsor ── */
+      .sponsor-card {
+        width: 830px;
+        padding: 28px 30px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .sponsor-card .glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 60% 140% at 0% 50%,
+          color-mix(in oklab, var(--accent-2) 14%, transparent),
+          transparent 70%
+        );
+      }
+      .heart {
+        position: relative;
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--accent-2);
+        background: color-mix(in oklab, var(--accent-2) 14%, transparent);
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent-2) 28%, transparent);
+      }
+      .heart svg {
+        width: 26px;
+        height: 26px;
+      }
+      .sponsor-card .text {
+        position: relative;
+        flex: 1;
+      }
+      .sponsor-card h3 {
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+      .sponsor-card p {
+        margin-top: 6px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--muted);
+        max-width: 480px;
+      }
+      .sponsor-card .pill {
+        position: relative;
+        flex: none;
+      }
+      .sponsor-card .pill svg {
+        color: var(--accent-2);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Icons (Lucide-style strokes and brand marks, as on the portfolio) -->
+    <svg width="0" height="0" style="position: absolute">
+      <symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" /><path d="M2 12h20" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2Z" /><path d="m22 6-10 7L2 6" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+      </symbol>
+      <symbol id="sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+        <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z" />
+      </symbol>
+      <symbol id="layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+        <path d="m12 2 10 5-10 5L2 7Z" /><path d="m2 17 10 5 10-5" /><path d="m2 12 10 5 10-5" />
+      </symbol>
+      <symbol id="plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22v-5" /><path d="M9 8V2" /><path d="M15 8V2" /><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" />
+      </symbol>
+      <symbol id="code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" />
+      </symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+      </symbol>
+      <symbol id="xing" viewBox="0 0 90 90" fill="currentColor">
+        <path d="M13.68 17.77c-.78 0-1.44.27-1.77.81-.34.56-.29 1.27.07 1.99l8.78 15.2c.02.03.02.05 0 .07L6.97 60.18c-.36.72-.34 1.44 0 1.99.33.53.92.89 1.7.89h12.98c1.94 0 2.88-1.31 3.54-2.51l14.01-24.78-8.92-15.56c-.65-1.15-1.62-2.43-3.61-2.43H13.68zM68.21 0c-1.94 0-2.78 1.22-3.48 2.47L35.85 53.69l18.44 33.84C54.94 88.68 55.93 90 57.92 90h12.97c.78 0 1.39-.3 1.72-.83.35-.56.34-1.29-.03-2.01L54.28 53.73a.08.08 0 0 1 0-.08L83.02 2.83c.36-.72.37-1.45.03-2C82.72.3 82.1 0 81.32 0H68.21z" />
+      </symbol>
+    </svg>
+
+    <!-- Banner -->
+    <div class="frame" data-shot="banner">
+      <section class="card banner">
+        <div class="grid"></div>
+        <div class="glow"></div>
+        <div class="glow two"></div>
+        <div class="top">
+          <div class="who">
+            <img src="logo.svg" alt="" />
+            <div>
+              <div class="name">Abdullah Rather</div>
+              <div class="handle">@abdullahrather</div>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip">Heilbronn, Germany</span>
+            <span class="chip"><span class="dot"></span>Open to interesting conversations</span>
+          </div>
+        </div>
+        <div class="eyebrow">AI Software Engineer · PHP Backend</div>
+        <h1>I build <em>reliable</em> backends for real businesses.</h1>
+        <p class="lead">
+          Enterprise platforms, internal tools and the integrations behind them, with AI built into everyday
+          workflows. 5+ years of PHP, Laravel, Symfony, MySQL and REST APIs, from legacy modernization to new
+          modules in production.
+        </p>
+      </section>
+    </div>
+
+    <!-- Link pills -->
+    <div class="frame" data-shot="link-portfolio">
+      <span class="pill primary"><svg><use href="#globe" /></svg>abdullahrather.com</span>
+    </div>
+    <div class="frame" data-shot="link-linkedin">
+      <span class="pill"><svg><use href="#linkedin" /></svg>LinkedIn</span>
+    </div>
+    <div class="frame" data-shot="link-xing">
+      <span class="pill"><svg><use href="#xing" /></svg>Xing</span>
+    </div>
+    <div class="frame" data-shot="link-email">
+      <span class="pill"><svg><use href="#mail" /></svg>Email</span>
+    </div>
+    <div class="frame" data-shot="link-sponsor">
+      <span class="pill sponsor"><svg><use href="#heart" /></svg>Sponsor</span>
+    </div>
+
+    <!-- Section headings -->
+    <div class="frame" data-shot="heading-about">
+      <div class="heading">
+        <div class="eyebrow">About</div>
+        <h2>Engineering the systems <em>behind the screens</em></h2>
+      </div>
+    </div>
+    <div class="frame" data-shot="heading-work">
+      <div class="heading">
+        <div class="eyebrow">Work</div>
+        <h2>Selected <em>projects</em></h2>
+      </div>
+    </div>
+    <div class="frame" data-shot="heading-stack">
+      <div class="heading">
+        <div class="eyebrow">Stack</div>
+        <h2>Working <em>with</em></h2>
+      </div>
+    </div>
+
+    <!-- What I do -->
+    <div class="frame" data-shot="focus">
+      <div class="focus">
+        <div class="card tile">
+          <div class="icon"><svg><use href="#sparkle" /></svg></div>
+          <h3>AI features &amp; LLM integration</h3>
+          <p>AI built into everyday business workflows: practical, access-controlled and production-ready.</p>
+        </div>
+        <div class="card tile">
+          <div class="icon"><svg><use href="#layers" /></svg></div>
+          <h3>Enterprise platforms &amp; workflows</h3>
+          <p>Internal platforms for operations, project tracking, documents and multi-role workflows.</p>
+        </div>
+        <div class="card tile">
+          <div class="icon"><svg><use href="#plug" /></svg></div>
+          <h3>API integrations &amp; automation</h3>
+          <p>Integrations with third-party systems, including German accounting standards like DATEV and ZUGFeRD.</p>
+        </div>
+        <div class="card tile">
+          <div class="icon"><svg><use href="#code" /></svg></div>
+          <h3>PHP backend &amp; full-stack</h3>
+          <p>Backend services and APIs with clean architecture and tests, plus the dashboards on top.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="frame" data-shot="project-career-craft">
+      <article class="card project">
+        <div class="shot"><img src="shots/career-craft.webp" alt="" /></div>
+        <div class="body">
+          <div class="title"><h3>CareerCraft</h3><span class="kind">AI · Web</span></div>
+          <p>AI-assisted job search for the German market: tailored CVs and cover letters, job matching, an application board and mock interviews.</p>
+          <div class="chips"><span class="chip">Laravel 13</span><span class="chip">Livewire 4</span><span class="chip">PostgreSQL</span><span class="chip">AI</span></div>
+          <div class="more">Read the case study <svg><use href="#arrow" /></svg></div>
+        </div>
+      </article>
+    </div>
+    <div class="frame" data-shot="project-siteline">
+      <article class="card project">
+        <div class="shot"><img src="shots/siteline.webp" alt="" /></div>
+        <div class="body">
+          <div class="title"><h3>Siteline</h3><span class="kind">All platforms</span></div>
+          <p>Job-site app for trade businesses: offline work on site, quotes and invoices with XRechnung, ZUGFeRD and Peppol e-invoices.</p>
+          <div class="chips"><span class="chip">Flutter</span><span class="chip">Laravel</span><span class="chip">Offline</span><span class="chip">Peppol</span></div>
+          <div class="more">Read the case study <svg><use href="#arrow" /></svg></div>
+        </div>
+      </article>
+    </div>
+    <div class="frame" data-shot="project-streaming-ad-platform">
+      <article class="card project">
+        <div class="shot"><img src="shots/streaming-ad-platform.webp" alt="" /></div>
+        <div class="body">
+          <div class="title"><h3>Streaming Ad Platform</h3><span class="kind">Ad tech</span></div>
+          <p>Ad decisions for video players, real-time campaign analytics and prepaid billing with EU VAT, in English and German.</p>
+          <div class="chips"><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">PostgreSQL</span></div>
+          <div class="more">Read the case study <svg><use href="#arrow" /></svg></div>
+        </div>
+      </article>
+    </div>
+    <div class="frame" data-shot="project-portfolio-template">
+      <article class="card project">
+        <div class="shot"><img src="shots/portfolio-website.webp" alt="" /></div>
+        <div class="body">
+          <div class="title"><h3>Portfolio Template</h3><span class="kind">Open source</span></div>
+          <p>The template my site runs on: pre-rendered React with case studies, a command menu, English and German, light and dark.</p>
+          <div class="chips"><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span></div>
+          <div class="more">View the repository <svg><use href="#arrow" /></svg></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Stack -->
+    <div class="frame" data-shot="stack">
+      <div class="card stack">
+        <div class="group">
+          <div class="label">Backend</div>
+          <div class="chips"><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">Symfony</span><span class="chip">Yii</span><span class="chip">Node.js</span><span class="chip">Go</span><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span></div>
+        </div>
+        <div class="group">
+          <div class="label">Data &amp; AI</div>
+          <div class="chips"><span class="chip">MySQL</span><span class="chip">MariaDB</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">LLM APIs</span><span class="chip">Laravel AI SDK</span><span class="chip">Ollama</span></div>
+        </div>
+        <div class="group">
+          <div class="label">Frontend &amp; apps</div>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Livewire</span><span class="chip">Tailwind CSS</span><span class="chip">Flutter</span><span class="chip">Expo</span></div>
+        </div>
+        <div class="group">
+          <div class="label">Quality &amp; delivery</div>
+          <div class="chips"><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">PHPUnit</span><span class="chip">Pest</span><span class="chip">PHPStan</span><span class="chip">Playwright</span><span class="chip">DATEV</span><span class="chip">ZUGFeRD</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sponsor -->
+    <div class="frame" data-shot="sponsor">
+      <section class="card sponsor-card">
+        <div class="glow"></div>
+        <div class="heart"><svg><use href="#heart" /></svg></div>
+        <div class="text">
+          <h3>Sponsor my open-source work</h3>
+          <p>My projects are free and open source. Sponsoring helps me keep building them, and keep them documented and maintained.</p>
+        </div>
+        <span class="pill"><svg><use href="#heart" /></svg>Sponsor on GitHub</span>
+      </section>
+    </div>
+  </body>
+</html>
