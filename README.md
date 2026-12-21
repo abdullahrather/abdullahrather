@@ -1,27 +1,57 @@
-## Abdullah Rather
+<div align="center">
 
-AI Software Engineer and PHP backend developer in Heilbronn, Germany. I build reliable backends for real businesses: enterprise platforms, internal tools and the integrations behind them, with AI built into everyday workflows.
+<img src="https://wsrv.nl/?url=github.com/abdullahrather.png&w=240&h=240&fit=cover&mask=circle&output=png" width="120" height="120" alt="Abdullah Rather">
 
-[abdullahrather.com](https://abdullahrather.com) · [LinkedIn](https://www.linkedin.com/in/abdullahrather) · [Xing](https://www.xing.com/profile/Abdullah_Rather) · [Email](https://abdullahrather.com/#contact)
+## Hi, I'm Abdullah 👋
 
-### Now
+<a href="https://abdullahrather.com"><img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=18&duration=3000&pause=1200&color=2F81F7&center=true&vCenter=true&width=520&lines=AI+Software+Engineer+%C2%B7+PHP+backend+developer;Laravel%2C+Go+and+Node.js+backends;Practical+AI+in+everyday+business+workflows" alt="AI Software Engineer and PHP backend developer"></a>
 
-- **Building** [Doorline](https://github.com/abdullahrather/doorline): event tickets and check-in, with signed QR codes that scan at the door even offline. Go, Next.js and Expo.
-- **Shipped** [Siteline v1.0.0](https://github.com/abdullahrather/siteline/releases): a job-site app for trade businesses, with XRechnung, ZUGFeRD and Peppol e-invoices. Flutter and Laravel.
-- **Case studies** of CareerCraft, Siteline and the Streaming Ad Platform are on [abdullahrather.com](https://abdullahrather.com/#projects).
+📍 Heilbronn, Germany · I build reliable backends for real businesses: enterprise platforms, internal tools and the integrations behind them.
 
-### What I do
+[![Portfolio](https://img.shields.io/badge/abdullahrather.com-2F81F7?style=flat-square&logo=googlechrome&logoColor=white)](https://abdullahrather.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMC40NSAyMC40NWgtMy41NXYtNS41N2MwLTEuMzMtLjAzLTMuMDQtMS44NS0zLjA0LTEuODUgMC0yLjE0IDEuNDUtMi4xNCAyLjk0djUuNjdIOS4zNlY5aDMuNDF2MS41NmguMDVjLjQ4LS45IDEuNjQtMS44NSAzLjM3LTEuODUgMy42IDAgNC4yNyAyLjM3IDQuMjcgNS40NnY2LjI4ek01LjM0IDcuNDNhMi4wNiAyLjA2IDAgMSAxIDAtNC4xMyAyLjA2IDIuMDYgMCAwIDEgMCA0LjEzek03LjEyIDIwLjQ1SDMuNTZWOWgzLjU2djExLjQ1ek0yMi4yMiAwSDEuNzdDLjc5IDAgMCAuNzcgMCAxLjczdjIwLjU0QzAgMjMuMjMuNzkgMjQgMS43NyAyNGgyMC40NWMuOTggMCAxLjc4LS43NyAxLjc4LTEuNzNWMS43M0MyNCAuNzcgMjMuMiAwIDIyLjIyIDB6Ii8+PC9zdmc+)](https://www.linkedin.com/in/abdullahrather)
+[![Xing](https://img.shields.io/badge/Xing-006567?style=flat-square&logo=xing&logoColor=white)](https://www.xing.com/profile/Abdullah_Rather)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](https://abdullahrather.com/#contact)
+[![Sponsor](https://img.shields.io/badge/Sponsor-DB61A2?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/abdullahrather)
 
-- **AI features** and LLM integration in everyday business workflows
-- **Enterprise platforms** and internal tools
-- **API integrations** and automation, including DATEV and ZUGFeRD
-- **PHP backend** and full-stack development
+</div>
 
-### Stack
+### 🚀 Now
 
-- **Backend:** PHP · Laravel · Symfony · Yii · Node.js · Go · Python · FastAPI · REST APIs
-- **Data & AI:** MySQL · MariaDB · PostgreSQL · Redis · LLM APIs · Laravel AI SDK · Ollama
-- **Frontend & apps:** JavaScript · TypeScript · React · Livewire · Tailwind CSS · Flutter · Expo
-- **Quality & delivery:** Docker · GitHub Actions · PHPUnit · Pest · PHPStan · Playwright
+- 🎟️ **Building** [Doorline](https://github.com/abdullahrather/doorline): event tickets and check-in, with signed QR codes that scan at the door even offline. Go, Next.js and Expo.
+- 🏗️ **Shipped** [Siteline v1.0.0](https://github.com/abdullahrather/siteline/releases): a job-site app for trade businesses, with XRechnung, ZUGFeRD and Peppol e-invoices. Flutter and Laravel.
+- 📖 **Case studies** of CareerCraft, Siteline and the Streaming Ad Platform are on [abdullahrather.com](https://abdullahrather.com/#projects).
 
-My projects are free and open source, with documentation, tests and CI. If they help you, you can [sponsor my work](https://github.com/sponsors/abdullahrather).
+### 🧭 What I do
+
+- 🤖 **AI features** and LLM integration in everyday business workflows
+- 🏢 **Enterprise platforms** and internal tools
+- 🔌 **API integrations** and automation, including DATEV and ZUGFeRD
+- 🐘 **PHP backend** and full-stack development
+
+### 🛠️ Stack
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php%2Claravel%2Csymfony%2Cnodejs%2Cgo%2Cpython%2Cfastapi%2Cmysql%2Cpostgres%2Credis%2Cjs%2Cts%2Creact%2Ctailwind%2Cvite%2Cflutter%2Cdocker%2Cgithubactions%2Clinux%2Cgit&perline=10&theme=dark">
+  <img src="https://skillicons.dev/icons?i=php%2Claravel%2Csymfony%2Cnodejs%2Cgo%2Cpython%2Cfastapi%2Cmysql%2Cpostgres%2Credis%2Cjs%2Cts%2Creact%2Ctailwind%2Cvite%2Cflutter%2Cdocker%2Cgithubactions%2Clinux%2Cgit&perline=10&theme=light" alt="PHP, Laravel, Symfony, Node.js, Go, Python, FastAPI, MySQL, PostgreSQL, Redis, JavaScript, TypeScript, React, Tailwind CSS, Vite, Flutter, Docker, GitHub Actions, Linux, Git">
+</picture>
+</p>
+
+<sub>Also: Yii · MariaDB · Livewire · Expo · Laravel AI SDK · Ollama · PHPUnit · Pest · PHPStan · Playwright</sub>
+
+### 📈 Activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=abdullahrather&theme=github-dark-blue&hide_border=true&background=00000000">
+  <img src="https://streak-stats.demolab.com/?user=abdullahrather&hide_border=true&background=00000000" alt="Contribution streak">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/abdullahrather/abdullahrather/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/abdullahrather/abdullahrather/output/snake-light.svg" width="100%" alt="Contribution graph eaten by a snake">
+</picture>
+
+---
+
+<div align="center"><sub>💖 My projects are free and open source, with documentation, tests and CI. If they help you, you can <a href="https://github.com/sponsors/abdullahrather">sponsor my work</a>.</sub></div>
