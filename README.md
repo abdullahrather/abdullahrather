@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="https://wsrv.nl/?url=github.com/abdullahrather.png&w=240&h=240&fit=cover&mask=circle&output=png" width="120" height="120" alt="Abdullah Rather">
-
 ## Hi, I'm Abdullah 👋
 
 <a href="https://abdullahrather.com"><img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=18&duration=3000&pause=1200&color=2F81F7&center=true&vCenter=true&width=520&lines=AI+Software+Engineer+%C2%B7+PHP+backend+developer;Laravel%2C+Go+and+Node.js+backends;Practical+AI+in+everyday+business+workflows" alt="AI Software Engineer and PHP backend developer"></a>
