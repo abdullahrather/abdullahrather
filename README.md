@@ -8,7 +8,7 @@ AI Software Engineer and PHP backend developer in Heilbronn, Germany. I build re
 
 - **Building** [Doorline](https://github.com/abdullahrather/doorline): event tickets and check-in, with signed QR codes that scan at the door even offline. Go, Next.js and Expo.
 - **Shipped** [Siteline v1.0.0](https://github.com/abdullahrather/siteline/releases): a job-site app for trade businesses, with XRechnung, ZUGFeRD and Peppol e-invoices. Flutter and Laravel.
-- **Writing** case studies for CareerCraft, Siteline and the Streaming Ad Platform on [abdullahrather.com](https://abdullahrather.com/#projects).
+- **Case studies** of CareerCraft, Siteline and the Streaming Ad Platform are on [abdullahrather.com](https://abdullahrather.com/#projects).
 
 ### What I do
 
