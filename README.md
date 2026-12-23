@@ -2,7 +2,7 @@
 
 ## Hi, I'm Abdullah 👋
 
-<a href="https://abdullahrather.com"><img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=18&duration=3000&pause=1200&color=2F81F7&center=true&vCenter=true&width=520&lines=AI+Software+Engineer+%C2%B7+PHP+backend+developer;Laravel%2C+Go+and+Node.js+backends;Practical+AI+in+everyday+business+workflows" alt="AI Software Engineer and PHP backend developer"></a>
+<a href="https://abdullahrather.com"><img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=18&duration=3000&pause=1200&color=2F81F7&center=true&vCenter=true&width=520&lines=AI+Software+Engineer+%C2%B7+PHP+backend+developer;Laravel%2C+Python%2C+Go+and+Node.js+backends;Practical+AI+in+everyday+business+workflows" alt="AI Software Engineer and PHP backend developer"></a>
 
 📍 Heilbronn, Germany · I build reliable backends for real businesses: enterprise platforms, internal tools and the integrations behind them.
 
@@ -16,6 +16,7 @@
 
 ### 🚀 Now
 
+- ⚡ **Building** [Chargeweave](https://github.com/abdullahrather/chargeweave): an open-source platform for running electric-car charging networks, from the plug to the invoice. Python, FastAPI and Next.js.
 - 🎟️ **Shipped** [Doorline v0.11.0](https://github.com/abdullahrather/doorline/releases): event tickets and check-in, with signed QR codes that scan at the door even offline. Go, Next.js and Expo.
 - 🏗️ **Shipped** [Siteline v1.0.0](https://github.com/abdullahrather/siteline/releases): a job-site app for trade businesses, with XRechnung, ZUGFeRD and Peppol e-invoices. Flutter and Laravel.
 - 📖 **Case studies** of CareerCraft, Siteline, Doorline and the Streaming Ad Platform are on [abdullahrather.com](https://abdullahrather.com/#projects).
