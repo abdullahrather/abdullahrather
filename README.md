@@ -16,7 +16,7 @@
 
 ### 🚀 Now
 
-- ⚡ **Building** [Chargeweave v0.2.0](https://github.com/abdullahrather/chargeweave/releases): an open-source platform for running electric-car charging networks. Charging stations connect over OCPP 1.6 and 2.0.1, tested with EVerest, the open-source software of real chargers. Python, FastAPI and Next.js.
+- ⚡ **Building** [Chargeweave v0.3.0](https://github.com/abdullahrather/chargeweave/releases): an open-source platform for running electric-car charging networks. Stations connect over OCPP 1.6 and 2.0.1, tested with EVerest, the open-source software of real chargers, and charging sessions stay right when reports come late, twice or with a wrong clock. Python, FastAPI and Next.js.
 - 🎟️ **Shipped** [Doorline v0.11.0](https://github.com/abdullahrather/doorline/releases): event tickets and check-in, with signed QR codes that scan at the door even offline. Go, Next.js and Expo.
 - 🏗️ **Shipped** [Siteline v1.0.0](https://github.com/abdullahrather/siteline/releases): a job-site app for trade businesses, with XRechnung, ZUGFeRD and Peppol e-invoices. Flutter and Laravel.
 - 📖 **Case studies** of CareerCraft, Siteline, Doorline and the Streaming Ad Platform are on [abdullahrather.com](https://abdullahrather.com/#projects).
