@@ -16,7 +16,7 @@
 
 ### 🚀 Now
 
-- ⚡ **Shipped** [Chargeweave v0.17.0](https://github.com/abdullahrather/chargeweave/releases): an open-source platform for running electric-car charging networks, from the messages a station sends to the invoice a driver gets. Cars share what the fuses of a site allow and wait for cheap electricity, guests pay by card, technicians work without a signal, and an AI model explains faults with the messages that show them. Tested with thousands of simulated stations, not yet with physical ones. Python, Next.js and Expo. [Video, guides and results](https://abdullahrather.github.io/chargeweave/).
+- ⚡ **Shipped** [Chargeweave v0.17.0](https://github.com/abdullahrather/chargeweave/releases): an open-source platform for running electric-car charging networks, from the messages a station sends to the invoice a driver gets. Cars share what the fuses of a site allow and wait for cheap electricity, guests pay by card, technicians work without a signal, and an AI model explains faults with the messages that show them. Tested with thousands of simulated stations, not yet with physical ones. Python, Next.js and Expo. [Video, guides and results](https://chargeweave.abdullahrather.com/).
 - 🎟️ **Shipped** [Doorline v0.11.0](https://github.com/abdullahrather/doorline/releases): event tickets and check-in, with signed QR codes that scan at the door even offline. Go, Next.js and Expo.
 - 🏗️ **Shipped** [Siteline v1.0.0](https://github.com/abdullahrather/siteline/releases): a job-site app for trade businesses, with XRechnung, ZUGFeRD and Peppol e-invoices. Flutter and Laravel.
 - 📖 **Case studies** of Chargeweave, CareerCraft, Siteline, Doorline and the Streaming Ad Platform are on [abdullahrather.com](https://abdullahrather.com/#projects).
