@@ -16,6 +16,7 @@
 
 ### 🚀 Now
 
+- 🔎 **New** [layoutsnag](https://github.com/abdullahrather/layoutsnag): finds broken layouts on any website with one command, `npx layoutsnag example.com`. TypeScript and Playwright, on [npm](https://www.npmjs.com/package/layoutsnag).
 - ⚡ **Shipped** [Chargeweave v0.17.0](https://github.com/abdullahrather/chargeweave/releases): an open-source platform for running electric-car charging networks, from the messages a station sends to the invoice a driver gets. Cars share what the fuses of a site allow and wait for cheap electricity, guests pay by card, technicians work without a signal, and an AI model explains faults with the messages that show them. Tested with thousands of simulated stations, not yet with physical ones. Python, Next.js and Expo. [Video, guides and results](https://chargeweave.abdullahrather.com/).
 - 🎟️ **Shipped** [Doorline v0.11.1](https://github.com/abdullahrather/doorline/releases): event tickets and check-in, with signed QR codes that scan at the door even offline. Go, Next.js and Expo.
 - 🏗️ **Shipped** [Siteline v1.8.5](https://github.com/abdullahrather/siteline/releases): a job-site app for trade businesses, with XRechnung, ZUGFeRD and Peppol e-invoices. Flutter and Laravel.
